@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#00F0FF"
+    android:padding="2dp">
+
+    <FrameLayout
+        android:id="@+id/inner"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#0D0221">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <TextClock
+                    android:id="@+id/clk_a"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:format12Hour="HH:mm:ss"
+                    android:format24Hour="HH:mm:ss"
+                    android:fontFamily="monospace"
+                    android:paddingLeft="4dp"
+                    android:paddingTop="2dp"
+                    android:textColor="#FF2A6D"
+                    android:textSize="44sp" />
+
+                <TextClock
+                    android:id="@+id/clk_b"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:format12Hour="HH:mm:ss"
+                    android:format24Hour="HH:mm:ss"
+                    android:fontFamily="monospace"
+                    android:textColor="#00F0FF"
+                    android:textSize="44sp" />
+
+                <TextClock
+                    android:id="@+id/clk_c"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:format12Hour="HH:mm:ss"
+                    android:format24Hour="HH:mm:ss"
+                    android:fontFamily="monospace"
+                    android:paddingLeft="2dp"
+                    android:paddingTop="1dp"
+                    android:textColor="#FFFFFF"
+                    android:textSize="44sp" />
+            </FrameLayout>
+
+            <TextClock
+                android:id="@+id/date_tv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:format12Hour="EEEE, dd.MM.yyyy"
+                android:format24Hour="EEEE, dd.MM.yyyy"
+                android:fontFamily="monospace"
+                android:textColor="#F5D300"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/label_tv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:text="> SYS_ONLINE"
+                android:textColor="#00F0FF"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>
