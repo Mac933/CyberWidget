@@ -3,78 +3,135 @@
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#00F0FF"
+    android:background="@drawable/widget_frame"
     android:padding="2dp">
 
-    <FrameLayout
+    <LinearLayout
         android:id="@+id/inner"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#0D0221">
+        android:background="@drawable/widget_surface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingTop="5dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="5dp">
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
+            android:layout_weight="1"
             android:gravity="center"
             android:orientation="vertical">
-
-            <FrameLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content">
-
-                <TextClock
-                    android:id="@+id/clk_a"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:format12Hour="HH:mm:ss"
-                    android:format24Hour="HH:mm:ss"
-                    android:fontFamily="monospace"
-                    android:paddingLeft="4dp"
-                    android:paddingTop="2dp"
-                    android:textColor="#FF2A6D"
-                    android:textSize="44sp" />
-
-                <TextClock
-                    android:id="@+id/clk_b"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:format12Hour="HH:mm:ss"
-                    android:format24Hour="HH:mm:ss"
-                    android:fontFamily="monospace"
-                    android:textColor="#00F0FF"
-                    android:textSize="44sp" />
-
-                <TextClock
-                    android:id="@+id/clk_c"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:format12Hour="HH:mm:ss"
-                    android:format24Hour="HH:mm:ss"
-                    android:fontFamily="monospace"
-                    android:paddingLeft="2dp"
-                    android:paddingTop="1dp"
-                    android:textColor="#FFFFFF"
-                    android:textSize="44sp" />
-            </FrameLayout>
 
             <TextClock
                 android:id="@+id/date_tv"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:format12Hour="EEEE, dd.MM.yyyy"
-                android:format24Hour="EEEE, dd.MM.yyyy"
-                android:fontFamily="monospace"
-                android:textColor="#F5D300"
-                android:textSize="13sp" />
+                android:format12Hour="EEE d"
+                android:format24Hour="EEE d"
+                android:fontFamily="sans-serif"
+                android:letterSpacing="0.08"
+                android:text="WED 8"
+                android:textAllCaps="true"
+                android:textColor="#C39AFF"
+                android:textSize="15sp"
+                android:textStyle="bold|italic" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="-3dp"
+                android:layout_marginBottom="-2dp">
+
+                <TextClock
+                    android:id="@+id/clock_magenta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:fontFamily="sans-serif-condensed"
+                    android:format12Hour="HH:mm"
+                    android:format24Hour="HH:mm"
+                    android:includeFontPadding="false"
+                    android:paddingLeft="2dp"
+                    android:textColor="#D51CFF"
+                    android:textSize="54sp"
+                    android:textStyle="bold|italic" />
+
+                <TextClock
+                    android:id="@+id/clock"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:fontFamily="sans-serif-condensed"
+                    android:format12Hour="HH:mm"
+                    android:format24Hour="HH:mm"
+                    android:includeFontPadding="false"
+                    android:textColor="#43D8FF"
+                    android:textSize="54sp"
+                    android:textStyle="bold|italic" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="2dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/neon_line_left" />
+
+                <TextView
+                    android:id="@+id/charge_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="Charging"
+                    android:textColor="#D8FF47"
+                    android:textSize="14sp"
+                    android:textStyle="bold|italic" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="2dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/neon_line_right" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="10dp"
+            android:background="#554A9FFF" />
+
+        <LinearLayout
+            android:layout_width="56dp"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="38dp"
+                android:layout_height="52dp"
+                android:contentDescription="Battery charge"
+                android:src="@drawable/ic_battery_neon" />
 
             <TextView
-                android:id="@+id/label_tv"
+                android:id="@+id/battery_percent"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="monospace"
-                android:text="> SYS_ONLINE"
-                android:textColor="#00F0FF"
-                android:textSize="11sp" />
+                android:layout_marginTop="1dp"
+                android:text="68%"
+                android:textColor="#F4F7FF"
+                android:textSize="18sp"
+                android:textStyle="bold|italic" />
         </LinearLayout>
-    </FrameLayout>
+    </LinearLayout>
 </FrameLayout>
